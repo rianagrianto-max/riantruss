@@ -1,4 +1,4 @@
-const CACHE = "rian-truss-v4-6g";
+const CACHE = "rian-truss-v4-7g";
 const ASSETS = [
   "./",
   "./index.html",
