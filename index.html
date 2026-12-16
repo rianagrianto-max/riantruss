@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172d49"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Rian Truss"><meta name="description" content="Rian Truss Calculator — geometri atap pelana, selasar, tritisan, dan outrigger.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Rian Truss Calculator</title>
+<style>
+:root{color-scheme:light;--navy:#172d49;--orange:#f28c28;--bg:#f3f5f8;--ink:#172333;--muted:#64748b;--line:#e2e8f0;--green:#176b48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:22px 18px 25px;border-radius:0 0 22px 22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:var(--orange);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--navy)}h1{font-size:20px;margin:0;letter-spacing:.4px}header p{margin:5px 0 0;color:#d8e2ee;font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 36px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #172d4908}h2{font-size:16px;margin:0 0 13px}.sub{color:var(--muted);font-size:12px;margin:-7px 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}input:focus{outline:2px solid #f28c2855;border-color:var(--orange)}small{color:var(--muted);font-size:11px}.note{font-size:12px;color:var(--muted);line-height:1.55}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f5f7fa;border-radius:12px;padding:12px;min-width:0}.metric .k{font-size:11px;color:var(--muted);font-weight:650}.metric .v{font-size:21px;font-weight:800;color:var(--green);margin-top:5px;overflow-wrap:anywhere}.metric .u{font-size:11px;color:var(--muted)}.primary{background:var(--navy);color:white;border:0;border-radius:11px;padding:12px 15px;font-size:14px;font-weight:700;width:100%;margin-top:12px}.secondary{background:#eef2f7;color:var(--navy);border:0;border-radius:10px;padding:10px 12px;font-weight:650}.formula{background:#f8fafc;border-radius:10px;padding:12px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}.viz{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0 12px;overflow:hidden}.viz svg{width:100%;height:auto;display:block}.viz-title{font-size:12px;font-weight:750;margin:8px 0 4px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:6px 2px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.pill{display:inline-block;background:#fff0df;color:#99500c;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750;margin-bottom:8px}footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 20px 24px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.metric .v{font-size:19px}.card{padding:14px}}
+</style></head><body>
+<header><div class="brand"><div class="logo">RA</div><div><h1>RIAN TRUSS CALCULATOR</h1><p>GEOMETRI ATAP PELANA + SELASAR + OUTRIGGER · V4.4</p></div></div></header>
+<main>
+<section class="card"><h2>01 · Dimensi bangunan</h2><p class="sub">Semua ukuran dimasukkan dalam meter (m), berupa ukuran horizontal / proyeksi denah.</p>
+<div class="grid"><div class="field"><label for="P">Panjang bangunan (P)</label><input id="P" type="number" min="0.01" step="any" value="64"><small>Arah kiri ke kanan; sejajar garis nok.</small></div><div class="field"><label for="L">Lebar bangunan utama (L)</label><input id="L" type="number" min="0.01" step="any" value="7"><small>Arah belakang ke depan; nok di tengah dimensi ini.</small></div></div>
+<div class="grid"><div class="field"><label for="S">Lebar selasar (S)</label><input id="S" type="number" min="0" step="any" value="2"><small>Tambahan ke sisi depan bangunan utama.</small></div><div class="field"><label for="theta">Sudut kemiringan atap (θ)</label><input id="theta" type="number" min="0.01" max="89.99" step="any" value="30"><small>Sudut sama pada bidang depan dan belakang.</small></div></div>
+<div class="grid"><div class="field"><label for="OL">Outrigger kiri (OL)</label><input id="OL" type="number" min="0" step="any" value="0.8"><small>Perpanjangan horizontal sisi kiri.</small></div><div class="field"><label for="OR">Outrigger kanan (OR)</label><input id="OR" type="number" min="0" step="any" value="0.8"><small>Perpanjangan horizontal sisi kanan.</small></div></div>
+<p class="note">Outrigger kiri dan kanan memperpanjang atap pada arah P. Keduanya satu bidang dan satu kemiringan dengan atap utama.</p></section>
+<section class="card"><h2>02 · Tritisan</h2><div class="grid"><div class="field"><label for="TD">Tritisan depan (TD)</label><input id="TD" type="number" min="0" step="any" value="0.8"><small>Diukur dari tepi luar selasar.</small></div><div class="field"><label for="TB">Tritisan belakang (TB)</label><input id="TB" type="number" min="0" step="any" value="0.8"><small>Diukur dari dinding belakang utama.</small></div></div><p class="note">Bidang atap utama menerus melewati selasar hingga tritisan depan; tidak ada trap atau perubahan sudut.</p></section>
+<section class="card"><h2>03 · Hasil perhitungan</h2><div class="results" aria-live="polite">
+<div class="metric"><div class="k">TINGGI NOK</div><div class="v" id="ridge">—</div><div class="u">Dari elevasi tumpuan utama</div></div>
+<div class="metric"><div class="k">TAMBAHAN TURUN DI AREA SELASAR</div><div class="v" id="drop">—</div><div class="u">Dari dinding depan utama ke tepi luar selasar</div></div>
+<div class="metric"><div class="k">PANJANG KASAU SISI DEPAN</div><div class="v" id="frontRafter">—</div><div class="u">Nok sampai ujung tritisan depan</div></div>
+<div class="metric"><div class="k">PANJANG KASAU SISI BELAKANG</div><div class="v" id="backRafter">—</div><div class="u">Nok sampai ujung tritisan belakang</div></div>
+<div class="metric"><div class="k">TOTAL LEBAR MIRING</div><div class="v" id="slopeWidth">—</div><div class="u">Bidang depan + belakang</div></div>
+<div class="metric"><div class="k">PANJANG ATAP TERMASUK OUTRIGGER</div><div class="v" id="roofLength">—</div><div class="u">P + OL + OR</div></div>
+<div class="metric"><div class="k">TAMBAHAN LUAS OUTRIGGER</div><div class="v" id="outriggerArea">—</div><div class="u">Gabungan sisi kiri dan kanan</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="k">ESTIMASI LUAS ROOF AREA</div><div class="v" id="area">—</div><div class="u">Total dua bidang atap termasuk selasar, tritisan, dan outrigger</div></div>
+</div><button class="primary" id="copy">Salin hasil perhitungan</button><button class="secondary" id="reset" style="width:100%;margin-top:9px">Reset ke contoh proyek</button><p id="status" class="note" role="status"></p></section>
+<section class="card"><h2>04 · Visualisasi geometri</h2><p class="sub">Hanya dua gambar: denah atap dan tampak samping kiri dengan profil atap sederhana.</p>
+<div class="viz-title">A. Tampak atas / denah atap</div><div class="viz"><svg id="plan" viewBox="0 0 620 310" role="img" aria-label="Denah atap tampak atas"></svg></div><div class="legend"><span><i class="dot" style="background:#f28c28"></i>Garis nok</span><span><i class="dot" style="background:#cbd5e1"></i>Bangunan utama</span><span><i class="dot" style="background:#dbeafe"></i>Selasar</span></div>
+<div class="viz-title">B. Tampak samping kiri · profil sederhana</div><div class="viz"><svg id="side" viewBox="0 0 760 430" role="img" aria-label="Tampak samping kiri profil kuda-kuda dan selasar"></svg></div>
+<p class="note">Tampak samping sederhana seperti gambar referensi: garis nok, dua bidang atap, dinding utama, tiang selasar, dan garis dimensi. Tidak menampilkan detail rangka kuda-kuda. Ilustrasi geometri, bukan gambar kerja struktur.</p></section>
+<section class="card"><h2>05 · Rumus yang digunakan</h2><div class="formula" id="formula">Tinggi nok = (L ÷ 2) × tan(θ)</div><p class="note">Panjang atap = P + OL + OR<br>Jarak horizontal nok ke ujung depan = L/2 + S + TD<br>Jarak horizontal nok ke ujung belakang = L/2 + TB<br>Kasau depan = (L/2 + S + TD) ÷ cos(θ)<br>Kasau belakang = (L/2 + TB) ÷ cos(θ)<br>Luas roof area = panjang atap × (kasau depan + kasau belakang)<br>Tambahan luas outrigger = (OL + OR) × total lebar miring<br><br>Hasil merupakan estimasi geometri awal, bukan desain struktur. Belum memperhitungkan detail sambungan, waste, talang, variasi bentuk, maupun verifikasi engineer. Pastikan dimensi dan posisi tumpuan sesuai gambar kerja.</p></section>
+</main><footer>Rian Truss Calculator V4.2 · Alat bantu estimasi geometri atap</footer>
+<script>
+const ids=['P','L','S','OL','OR','TD','TB','theta'];const el=id=>document.getElementById(id);const fmt=n=>Number.isFinite(n)?n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const svgText=(x,y,t,size=12,anchor='middle',fill='#334155',weight=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="system-ui, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
+function draw(d){const {v,o}=d;
+const tx=(x,y,t,size=12,anchor='middle',fill='#334155',weight=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
+const ln=(x1,y1,x2,y2,color='#64748b',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+// Tampak atas: P kiri-kanan, L belakang-depan; selasar di sisi depan.
+const px=92,py=52,pw=436,ph=205,scx=pw/(v.P+v.OL+v.OR),scy=ph/(v.TB+v.L+v.S+v.TD);
+const xL=px+v.OL*scx,xR=xL+v.P*scx,yB=py+v.TB*scy,yF=yB+v.L*scy,yV=yF+v.S*scy,yE=yV+v.TD*scy,yN=yB+v.L/2*scy;
+let p=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>`;
+p+=`<rect x="${xL}" y="${yB}" width="${xR-xL}" height="${yF-yB}" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`;
+p+=`<rect x="${xL}" y="${yF}" width="${xR-xL}" height="${yV-yF}" fill="#dbeafe" stroke="#64748b" stroke-width="1.3"/>`;
+p+=ln(px,yN,px+pw,yN,'#f28c28',3)+ln(xL,py,xL,yE,'#94a3b8',1,'4 3')+ln(xR,py,xR,yE,'#94a3b8',1,'4 3');
+p+=tx(310,25,'BELAKANG',11,'middle','#64748b',700)+tx(310,296,'DEPAN / SELASAR',11,'middle','#64748b',700);
+p+=tx(310,yN-8,'GARIS NOK · ARAH P',11,'middle','#b45309',700)+tx(310,(yB+yF)/2+4,'BANGUNAN UTAMA',12,'middle','#334155',700)+tx(310,(yF+yV)/2+4,'SELASAR',11,'middle','#1d4ed8',700);
+p+=tx(310,45,`P + OL + OR = ${fmt(v.P+v.OL+v.OR)} m`,11,'middle','#334155',650)+tx(64,145,`OL ${fmt(v.OL)}`,10,'middle','#64748b',650)+tx(556,145,`OR ${fmt(v.OR)}`,10,'middle','#64748b',650);
+p+=tx(310,eySafe(yE),'',10);el('plan').innerHTML=p;
+// Tampak samping kiri sederhana seperti gambar referensi: tanpa potongan rangka kuda-kuda.
+const x0=42, usable=676, depth=v.TB+v.L+v.S+v.TD, k=usable/Math.max(depth,.01);
+const xRear=x0+v.TB*k, xRidge=xRear+(v.L/2)*k, xFront=xRear+v.L*k;
+const xVer=xFront+v.S*k, xEnd=xVer+v.TD*k, xBack=x0;
+const theta=v.theta*Math.PI/180, rise=(v.L/2)*Math.tan(theta);
+const yGround=344, yWallTop=258;
+const ky=Math.min(175/Math.max(rise,0.01), (yGround-yWallTop)*0.78/Math.max((v.L/2+Math.max(v.TB,v.S+v.TD))*Math.tan(theta),0.01));
+const yRidge=yWallTop-rise*ky;
+const yBack=yRidge+(v.L/2+v.TB)*Math.tan(theta)*ky;
+const yFront=yRidge+(v.L/2+v.S+v.TD)*Math.tan(theta)*ky;
+let s=`<rect x="12" y="12" width="736" height="400" fill="#fff" stroke="#e2e8f0"/>`;
+s+=ln(24,yGround,736,yGround,'#475569',1.4);
+// Main roof plane, double-line roofing edge
+s+=`<path d="M ${xBack} ${yBack} L ${xRidge} ${yRidge} L ${xEnd} ${yFront}" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>`;
+s+=`<path d="M ${xBack+2} ${yBack+5} L ${xRidge} ${yRidge+5} L ${xEnd-2} ${yFront+5}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round"/>`;
+// Main walls / ring-beam supports
+s+=`<rect x="${xRear-7}" y="${yWallTop}" width="14" height="${yGround-yWallTop}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
+s+=`<rect x="${xFront-7}" y="${yWallTop}" width="14" height="${yGround-yWallTop}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
+s+=ln(xRear-7,yWallTop,xFront+7,yWallTop,'#374151',2.2);
+// Small veranda/selasar column at outer edge
+const yColumnTop=Math.min(yWallTop+((xVer-xFront)*Math.tan(theta)*ky),yGround-45);
+s+=`<rect x="${xVer-6}" y="${yColumnTop}" width="12" height="${yGround-yColumnTop}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
+s+=ln(xVer-12,yColumnTop,xVer+12,yColumnTop,'#374151',1.3);
+// labels
+s+=tx(xRidge,yRidge-13,'NOK',11,'middle','#374151',700);
+s+=tx((xRear+xFront)/2,yWallTop+24,'BANGUNAN UTAMA',10,'middle','#475569',650);
+s+=tx((xFront+xVer)/2,yGround-13,'SELASAR',10,'middle','#475569',650);
+s+=tx((xBack+xRear)/2,yGround-13,'TRITISAN BELAKANG',8,'middle','#64748b',600);
+s+=tx((xVer+xEnd)/2,yGround-13,'TRITISAN DEPAN',8,'middle','#64748b',600);
+s+=tx(380,34,`TAMPAK SAMPING KIRI · KEMIRINGAN ${fmt(v.theta)}°`,11,'middle','#334155',700);
+// Dimension extension lines and baseline
+const yd=382;
+for(const x of [xBack,xRear,xFront,xVer,xEnd])s+=ln(x,Math.min(yBack,yFront,yWallTop)+7,x,yd,'#9ca3af',0.9,'3 3');
+function dline(a,b,label){s+=ln(a,yd,b,yd,'#64748b',0.9);s+=ln(a,yd-4,a,yd+4,'#64748b',0.9)+ln(b,yd-4,b,yd+4,'#64748b',0.9);s+=tx((a+b)/2,yd-7,label,9,'middle','#475569',600);}
+dline(xBack,xRear,`TB ${fmt(v.TB)} m`);
+dline(xRear,xFront,`L ${fmt(v.L)} m`);
+dline(xFront,xVer,`S ${fmt(v.S)} m`);
+dline(xVer,xEnd,`TD ${fmt(v.TD)} m`);
+el('side').innerHTML=s;
+}
+function eySafe(y){return Math.min(285,y+13)}
+function calculate(){const v=Object.fromEntries(ids.map(id=>[id,Number(el(id).value)]));const valid=ids.every(id=>el(id).value.trim()!=='')&&Object.values(v).every(Number.isFinite)&&v.P>0&&v.L>0&&['S','OL','OR','TD','TB'].every(k=>v[k]>=0)&&v.theta>0&&v.theta<90;
+if(!valid){['ridge','drop','frontRafter','backRafter','slopeWidth','roofLength','outriggerArea','area'].forEach(k=>el(k).textContent='—');el('status').textContent='Periksa input: P dan L harus positif; S, outrigger, dan tritisan tidak boleh negatif; sudut harus antara 0° dan 90°.';return null}
+const a=v.theta*Math.PI/180,c=Math.cos(a),t=Math.tan(a);const out={ridge:v.L/2*t,drop:v.S*t,frontRafter:(v.L/2+v.S+v.TD)/c,backRafter:(v.L/2+v.TB)/c,roofLength:v.P+v.OL+v.OR};out.slopeWidth=out.frontRafter+out.backRafter;out.area=out.roofLength*out.slopeWidth;out.outriggerArea=(v.OL+v.OR)*out.slopeWidth;
+for(const k of Object.keys(out))el(k).textContent=fmt(out[k])+' m';el('area').textContent=fmt(out.area)+' m²';el('outriggerArea').textContent=fmt(out.outriggerArea)+' m²';el('status').textContent='Perhitungan dan visualisasi diperbarui otomatis.';draw({v,o:out});return {v,out};}
+ids.forEach(id=>el(id).addEventListener('input',calculate));el('reset').addEventListener('click',()=>{['64','7','2','0.8','0.8','0.8','0.8','30'].forEach((x,i)=>el(ids[i]).value=x);calculate()});
+el('copy').addEventListener('click',async()=>{const d=calculate();if(!d)return;const {v,out}=d;const s=`RIAN TRUSS CALCULATOR V4.4\nPanjang P: ${v.P} m\nLebar utama L: ${v.L} m\nSelasar S: ${v.S} m\nOutrigger kiri/kanan: ${v.OL}/${v.OR} m\nTritisan depan/belakang: ${v.TD}/${v.TB} m\nKemiringan: ${v.theta}°\nTinggi nok: ${fmt(out.ridge)} m\nPenurunan nok ke tepi selasar: ${fmt(out.drop)} m\nKasau depan: ${fmt(out.frontRafter)} m\nKasau belakang: ${fmt(out.backRafter)} m\nPanjang atap termasuk outrigger: ${fmt(out.roofLength)} m\nTotal lebar miring: ${fmt(out.slopeWidth)} m\nTambahan luas outrigger: ${fmt(out.outriggerArea)} m²\nEstimasi luas roof area: ${fmt(out.area)} m²`;try{await navigator.clipboard.writeText(s);el('status').textContent='Hasil berhasil disalin.'}catch(e){el('status').textContent='Clipboard tidak tersedia pada browser ini.'}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}calculate();
+</script></body></html>
