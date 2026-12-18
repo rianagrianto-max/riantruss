@@ -13,37 +13,37 @@ main{max-width:760px;margin:auto;padding:16px 14px 36px}.card{background:#fff;bo
 .row2,.row3{display:grid;gap:8px;margin-bottom:6px}.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}.row2 .field,.row3 .field{margin-bottom:0;min-width:0}.row2 label,.row3 label{font-size:12px;margin-bottom:5px;white-space:nowrap}.row2 input,.row3 input{padding:10px 8px;text-align:center;min-width:0}.hint{display:block;margin:0 0 12px;line-height:1.45}.sect{font-size:12px;font-weight:700;color:var(--navy);margin:14px 0 6px;letter-spacing:.3px}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.metric .v{font-size:19px}.card{padding:14px}}
 </style></head><body>
-<header><div class="brand"><div class="logo">RA</div><div><h1>RIAN TRUSS CALCULATOR</h1><p>GEOMETRI ATAP PELANA + SELASAR + OUTRIGGER · V4.9</p></div></div></header>
+<header><div class="brand"><div class="logo">RA</div><div><h1>RIAN TRUSS CALCULATOR</h1><p>GEOMETRI ATAP PELANA + SELASAR + OUTRIGGER · V5.0</p></div></div></header>
 <main>
 <section class="card"><h2>01 · Mode input</h2><p class="sub">Pilih acuan kemiringan atap.</p>
 <div class="seg" role="radiogroup" aria-label="Mode input"><label class="segopt on" id="seg1"><input type="radio" name="mode" value="1" checked><b>Acuan sudut</b><span>Sudut diketahui, hitung beda elevasi ring balok</span></label><label class="segopt" id="seg2"><input type="radio" name="mode" value="2"><b>Acuan beda elevasi</b><span>Beda elevasi diketahui, hitung sudut</span></label></div>
-<div class="field" id="in1"><label for="theta">Sudut kemiringan atap (θ)</label><input id="theta" type="number" inputmode="decimal" min="0.01" max="89.99" step="any" value="30"></div>
-<div class="field" id="in2" hidden><label for="dh">Beda elevasi ring balok (Δh), meter</label><input id="dh" type="number" inputmode="decimal" min="0.001" step="any" value="1.15"></div>
+<div class="field" id="in1"><label for="theta">Sudut kemiringan atap (θ)</label><input id="theta" type="number" inputmode="decimal" min="0.01" max="89.99" step="any" value="0"></div>
+<div class="field" id="in2" hidden><label for="dh">Beda elevasi ring balok (Δh), meter</label><input id="dh" type="number" inputmode="decimal" min="0.001" step="any" value="0"></div>
 <small class="hint" id="modeHint"></small></section>
 <section class="card"><h2>02 · Dimensi bangunan</h2><p class="sub">Semua ukuran dimasukkan dalam meter (m), berupa ukuran horizontal / proyeksi denah.</p>
 <div class="sect">Dimensi utama</div>
-<div class="row3"><div class="field"><label for="P">Panjang (P)</label><input id="P" type="number" inputmode="decimal" min="0.01" step="any" value="64"></div><div class="field"><label for="L">Lebar (L)</label><input id="L" type="number" inputmode="decimal" min="0.01" step="any" value="7"></div><div class="field"><label for="S">Selasar (S)</label><input id="S" type="number" inputmode="decimal" min="0" step="any" value="2"></div></div>
+<div class="row3"><div class="field"><label for="P">Panjang (P)</label><input id="P" type="number" inputmode="decimal" min="0.01" step="any" value="0"></div><div class="field"><label for="L">Lebar (L)</label><input id="L" type="number" inputmode="decimal" min="0.01" step="any" value="0"></div><div class="field"><label for="S">Selasar (S)</label><input id="S" type="number" inputmode="decimal" min="0" step="any" value="0"></div></div>
 <small class="hint">P: kiri-kanan, sejajar nok. L: belakang-depan, nok di tengah. S: tambahan di sisi depan.</small>
 <div class="sect">Outrigger</div>
-<div class="row2"><div class="field"><label for="OR">Kanan (OR)</label><input id="OR" type="number" inputmode="decimal" min="0" step="any" value="0.8"></div><div class="field"><label for="OL">Kiri (OL)</label><input id="OL" type="number" inputmode="decimal" min="0" step="any" value="0.8"></div></div>
+<div class="row2"><div class="field"><label for="OR">Kanan (OR)</label><input id="OR" type="number" inputmode="decimal" min="0" step="any" value="0"></div><div class="field"><label for="OL">Kiri (OL)</label><input id="OL" type="number" inputmode="decimal" min="0" step="any" value="0"></div></div>
 <small class="hint">Perpanjangan horizontal sisi kanan dan kiri, searah P.</small>
 <div class="sect">Tritisan (overhang)</div>
-<div class="row2"><div class="field"><label for="TD">Depan (TD)</label><input id="TD" type="number" inputmode="decimal" min="0" step="any" value="0.8"></div><div class="field"><label for="TB">Belakang (TB)</label><input id="TB" type="number" inputmode="decimal" min="0" step="any" value="0.8"></div></div>
+<div class="row2"><div class="field"><label for="TD">Depan (TD)</label><input id="TD" type="number" inputmode="decimal" min="0" step="any" value="0"></div><div class="field"><label for="TB">Belakang (TB)</label><input id="TB" type="number" inputmode="decimal" min="0" step="any" value="0"></div></div>
 <small class="hint">TD diukur dari tepi luar selasar. TB diukur dari dinding belakang utama.</small>
 <p class="note">Outrigger kanan dan kiri memperpanjang atap pada arah P, satu bidang dan satu kemiringan dengan atap utama. Bidang atap menerus melewati selasar hingga tritisan depan, tanpa trap atau perubahan sudut.</p></section>
 <section class="card"><h2>03 · Hasil perhitungan</h2><div class="results" aria-live="polite">
-<div class="metric"><div class="k">TINGGI NOK</div><div class="v" id="ridge">—</div><div class="u">Dari ring balok utama sampai nok (sudah +12 cm)</div></div>
+<div class="metric"><div class="k">TINGGI NOK</div><div class="v" id="ridge">—</div><div class="u" id="ridgeU">Dari ring balok utama: toplate 0,12 + gunungan</div></div>
 <div class="metric"><div class="k" id="dropK">BEDA ELEVASI RING BALOK</div><div class="v" id="drop">—</div><div class="u" id="dropU">Ring balok utama (depan) ke ring balok selasar</div></div>
 <div class="metric"><div class="k">TOTAL LEBAR MIRING</div><div class="v" id="slopeWidth">—</div><div class="u">Bidang depan + belakang</div></div>
 <div class="metric"><div class="k">PANJANG ATAP TERMASUK OUTRIGGER</div><div class="v" id="roofLength">—</div><div class="u">P + OL + OR</div></div>
 <div class="metric" style="grid-column:1/-1"><div class="k">ESTIMASI LUAS ROOF AREA</div><div class="v" id="area">—</div><div class="u">Total dua bidang atap termasuk selasar, tritisan, dan outrigger</div></div>
-</div><button class="primary" id="copy">Salin hasil perhitungan</button><button class="secondary" id="reset" style="width:100%;margin-top:9px">Reset semua input ke 0</button><p id="status" class="note" role="status"></p></section>
+</div><button class="primary" id="copy">Salin hasil perhitungan</button><button class="primary" id="pdf" style="margin-top:9px">Ekspor ke PDF (ilustrasi + hasil)</button><button class="secondary" id="reset" style="width:100%;margin-top:9px">Reset semua input ke 0</button><p id="status" class="note" role="status"></p></section>
 <section class="card"><h2>04 · Visualisasi geometri</h2><p class="sub">Hanya dua gambar: denah atap dan tampak samping kiri dengan profil atap sederhana.</p>
 <div class="viz-title">A. Tampak atas / denah atap</div><div class="viz"><svg id="plan" viewBox="0 0 620 310" role="img" aria-label="Denah atap tampak atas"></svg></div><div class="legend"><span><i class="dot" style="background:#f28c28"></i>Garis nok</span><span><i class="dot" style="background:#cbd5e1"></i>Bangunan utama</span><span><i class="dot" style="background:#dbeafe"></i>Selasar</span></div><small class="hint">P = panjang bangunan utama · L = lebar bangunan utama · S = lebar selasar · OL/OR = outrigger kiri/kanan · TB/TD = tritisan belakang/depan. Denah skematis: skala panjang dan lebar tidak sama.</small>
 <div class="viz-title">B. Tampak samping kiri · profil sederhana</div><div class="viz"><svg id="side" viewBox="0 0 760 430" role="img" aria-label="Tampak samping kiri profil kuda-kuda dan selasar"></svg></div>
 <p class="note">Tampak samping digambar dengan skala horizontal dan vertikal yang sama, sehingga sudut atap tampil sesuai nilai θ. Tinggi nok diukur dari elevasi tumpuan / ring balok. Tinggi dinding hanya ilustrasi. Bukan gambar kerja struktur.</p></section>
-<section class="card"><h2>05 · Rumus yang digunakan</h2><div class="formula" id="formula">Tinggi nok = (L ÷ 2) × tan(θ)</div><p class="note">Panjang atap = P + OL + OR<br>Jarak horizontal nok ke ujung depan = L/2 + S + TD<br>Jarak horizontal nok ke ujung belakang = L/2 + TB<br>Tambahan tinggi nok 0,12 m ditambahkan otomatis; tidak mengubah sudut dan luas atap.<br>Beda elevasi ring balok Δh = S × tan(θ)<br>Kasau depan = (L/2 + S + TD) ÷ cos(θ)<br>Kasau belakang = (L/2 + TB) ÷ cos(θ)<br>Luas roof area = panjang atap × (kasau depan + kasau belakang)<br><br>Hasil merupakan estimasi geometri awal, bukan desain struktur. Belum memperhitungkan detail sambungan, waste, talang, variasi bentuk, maupun verifikasi engineer. Pastikan dimensi dan posisi tumpuan sesuai gambar kerja.</p></section>
-</main><footer>Rian Truss Calculator V4.9 · Alat bantu estimasi geometri atap</footer>
+<section class="card"><h2>05 · Rumus yang digunakan</h2><div class="formula" id="formula">Tinggi nok = (L ÷ 2) × tan(θ)</div><p class="note">Panjang atap = P + OL + OR<br>Jarak horizontal nok ke ujung depan = L/2 + S + TD<br>Jarak horizontal nok ke ujung belakang = L/2 + TB<br>Toplate rangka baja ringan 0,12 m dari ring balok: seluruh bidang atap naik 0,12 m, sehingga tinggi nok dari ring balok = toplate + gunungan. Tidak mengubah sudut, beda elevasi, dan luas atap.<br>Beda elevasi ring balok Δh = S × tan(θ)<br>Kasau depan = (L/2 + S + TD) ÷ cos(θ)<br>Kasau belakang = (L/2 + TB) ÷ cos(θ)<br>Luas roof area = panjang atap × (kasau depan + kasau belakang)<br><br>Hasil merupakan estimasi geometri awal, bukan desain struktur. Belum memperhitungkan detail sambungan, waste, talang, variasi bentuk, maupun verifikasi engineer. Pastikan dimensi dan posisi tumpuan sesuai gambar kerja.</p></section>
+</main><footer>Rian Truss Calculator V5.0 · Alat bantu estimasi geometri atap</footer>
 <script>
 const ids=['P','L','S','OL','OR','TD','TB','theta'];const el=id=>document.getElementById(id);const fmt=n=>Number.isFinite(n)?n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 const svgText=(x,y,t,size=12,anchor='middle',fill='#334155',weight=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="system-ui, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
@@ -85,59 +85,64 @@ p+=ln(px,rb,xE,rb,dk,1.1)+ln(px,rb-5,px,rb+5,dk,1.1)+ln(xE,rb-5,xE,rb+5,dk,1.1);
 p+=tx((px+xE)/2,rb-7,`TOTAL PANJANG = ${fmt(v.P+v.OL+v.OR)} m`,9.5,'middle',dk,700);
 el('plan').innerHTML=p;
 // Tampak samping kiri: skala horizontal = skala vertikal, sehingga sudut tampil sesuai θ.
+// Rangka atap berdiri di atas toplate setinggi TOPLATE dari ring balok; segitiga gunungan dimulai dari atas toplate.
 const theta=v.theta*Math.PI/180,tn=Math.tan(theta),rise=(v.L/2)*tn;
 const depth=v.TB+v.L+v.S+v.TD;
 const maxDrop=Math.max(v.TB,v.S+v.TD)*tn;
 const wallH=Math.max(3,maxDrop+0.6); // tinggi dinding nominal (hanya ilustrasi)
 const usable=676,maxPlotH=340;
-const k=Math.min(usable/Math.max(depth,.01),maxPlotH/(rise+NOK_ADD+wallH)); // satu skala untuk X dan Y
+const k=Math.min(usable/Math.max(depth,.01),maxPlotH/(rise+TOPLATE+wallH)); // satu skala untuk X dan Y
 const x0=42+(usable-depth*k)/2;
 const xBack=x0,xRear=x0+v.TB*k,xRidge=xRear+(v.L/2)*k,xFront=xRear+v.L*k,xVer=xFront+v.S*k,xEnd=xVer+v.TD*k;
-const yTop=74,yRidge=yTop+NOK_ADD*k,yWallTop=yRidge+rise*k,yGround=yWallTop+wallH*k;
-const yBack=yWallTop+v.TB*tn*k,yFront=yWallTop+(v.S+v.TD)*tn*k,yVerRoof=yWallTop+v.S*tn*k;
+const yTop=74,yR0=yTop+rise*k,yWallTop=yR0+TOPLATE*k,yGround=yWallTop+wallH*k;
+const yBack=yR0+v.TB*tn*k,yFront=yR0+(v.S+v.TD)*tn*k,yVerRB=yWallTop+v.S*tn*k,yVerRoof=yVerRB-TOPLATE*k;
+const th=Math.max(TOPLATE*k,2),dc='#b45309',tpc='#fde68a';
 const yd=yGround+40,H=Math.round(yd+30);
 el('side').setAttribute('viewBox',`0 0 760 ${H}`);
 let s=`<rect x="12" y="12" width="736" height="${H-24}" fill="#fff" stroke="#e2e8f0"/>`;
 s+=ln(24,yGround,736,yGround,'#475569',1.4);
-// Bidang atap (garis ganda)
-s+=`<path d="M ${xBack} ${yBack} L ${xRidge} ${yRidge} L ${xEnd} ${yFront}" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>`;
-s+=`<path d="M ${xBack+2} ${yBack+5} L ${xRidge} ${yRidge+5} L ${xEnd-2} ${yFront+5}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round"/>`;
-// Dinding utama / ring balok
+// Dinding utama / ring balok + toplate
 s+=`<rect x="${xRear-7}" y="${yWallTop}" width="14" height="${yGround-yWallTop}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
 s+=`<rect x="${xFront-7}" y="${yWallTop}" width="14" height="${yGround-yWallTop}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
 s+=ln(xRear-7,yWallTop,xFront+7,yWallTop,'#374151',2.2);
-// Tiang selasar di tepi luar (puncaknya mengikuti bidang atap)
-s+=`<rect x="${xVer-6}" y="${yVerRoof}" width="12" height="${yGround-yVerRoof}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
+s+=`<rect x="${xRear-7}" y="${yWallTop-th}" width="14" height="${th}" fill="${tpc}" stroke="${dc}" stroke-width="1"/>`;
+s+=`<rect x="${xFront-7}" y="${yWallTop-th}" width="14" height="${th}" fill="${tpc}" stroke="${dc}" stroke-width="1"/>`;
+// Tiang selasar: puncaknya di ring balok selasar, di atasnya toplate
+s+=`<rect x="${xVer-6}" y="${yVerRB}" width="12" height="${yGround-yVerRB}" fill="#e5e7eb" stroke="#374151" stroke-width="1.4"/>`;
+s+=`<rect x="${xVer-6}" y="${yVerRB-th}" width="12" height="${th}" fill="${tpc}" stroke="${dc}" stroke-width="1"/>`;
+// Bidang atap (garis ganda)
+s+=`<path d="M ${xBack} ${yBack} L ${xRidge} ${yTop} L ${xEnd} ${yFront}" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>`;
+s+=`<path d="M ${xBack+2} ${yBack+5} L ${xRidge} ${yTop+5} L ${xEnd-2} ${yFront+5}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round"/>`;
 // Notasi beda elevasi: ring balok utama (depan) ke ring balok selasar
-const tc='#0f766e',hd=yVerRoof-yWallTop;
+const tc='#0f766e',hd=yVerRB-yWallTop,xd=xVer+20;
 if(hd>=4){
  const ar=Math.min(8,hd/2.5);
- s+=ln(xFront+7,yWallTop,xVer+18,yWallTop,tc,1,'4 3');
- s+=ln(xVer,yWallTop,xVer,yVerRoof,tc,1.6);
- s+=`<path d="M ${xVer} ${yWallTop} l -3.5 ${ar} l 7 0 z M ${xVer} ${yVerRoof} l -3.5 ${-ar} l 7 0 z" fill="${tc}"/>`;
- const dl=`Δh ${fmt(v.dh)} m`,right=xVer+9+62<=752;
- const lx=right?xVer+9:xVer-9,la=right?'start':'end',ly=hd>=16?yWallTop+hd/2+3.5:yWallTop-6;
+ s+=ln(xFront+7,yWallTop,xd+6,yWallTop,tc,1,'4 3')+ln(xVer+6,yVerRB,xd+6,yVerRB,tc,1,'4 3');
+ s+=ln(xd,yWallTop,xd,yVerRB,tc,1.6);
+ s+=`<path d="M ${xd} ${yWallTop} l -3.5 ${ar} l 7 0 z M ${xd} ${yVerRB} l -3.5 ${-ar} l 7 0 z" fill="${tc}"/>`;
+ const dl=`Δh ${fmt(v.dh)} m`,right=xd+9+62<=752;
+ const lx=right?xd+9:xd-9,la=right?'start':'end',roofAt=yVerRoof+(lx-xVer)*tn,ly=(hd>=16&&roofAt>yWallTop+hd/2+18)?yWallTop+hd/2+3.5:yWallTop-6;
  s+=`<text x="${lx}" y="${ly}" text-anchor="${la}" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="${tc}" paint-order="stroke" stroke="#fff" stroke-width="3">${dl}</text>`;
 }
-// Notasi sudut kemiringan di dinding belakang utama
+// Notasi sudut kemiringan di dinding belakang utama (acuan: atas toplate)
 const rA=Math.max(20,Math.min(48,0.42*(v.L/2)*k)),ac='#7c3aed';
-s+=`<path d="M ${xRear+rA} ${yWallTop} A ${rA} ${rA} 0 0 0 ${xRear+rA*Math.cos(theta)} ${yWallTop-rA*Math.sin(theta)}" fill="none" stroke="${ac}" stroke-width="1.8"/>`;
+s+=ln(xRear,yR0,xRear+rA+14,yR0,ac,1,'3 3');
+s+=`<path d="M ${xRear+rA} ${yR0} A ${rA} ${rA} 0 0 0 ${xRear+rA*Math.cos(theta)} ${yR0-rA*Math.sin(theta)}" fill="none" stroke="${ac}" stroke-width="1.8"/>`;
 {const al=`θ = ${fmt(v.theta)}°`,fits=(xRear+rA+8+62)<(xRidge-24),above=v.theta>=18&&fits;
- const axp=fits?xRear+rA+8:xRear+10,ayp=above?yWallTop-5:yWallTop+14;
+ const axp=fits?xRear+rA+8:xRear+10,ayp=above?yR0-5:yR0+14;
  s+=`<text x="${axp}" y="${ayp}" text-anchor="start" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="${ac}" paint-order="stroke" stroke="#fff" stroke-width="3">${al}</text>`;}
-// Garis dimensi tinggi nok: dari ring balok sampai puncak nok (sudah termasuk tambahan 12 cm)
-const hv=yWallTop-yTop,dc='#b45309',nokH=rise+NOK_ADD;
-s+=`<rect x="${xRidge-4}" y="${yTop}" width="8" height="${Math.max(NOK_ADD*k,1)}" fill="#fde68a" stroke="${dc}" stroke-width="1"/>`;
+// Garis dimensi tinggi nok: dari ring balok utama sampai puncak nok (toplate + gunungan)
+const hv=yWallTop-yTop,nokH=rise+TOPLATE;
 s+=ln(xRidge,yTop,xRidge,yWallTop,dc,1.6);
 s+=`<path d="M ${xRidge} ${yTop} l -4 8 l 8 0 z M ${xRidge} ${yWallTop} l -4 -8 l 8 0 z" fill="${dc}"/>`;
+s+=ln(xRidge-5,yR0,xRidge+5,yR0,dc,1.2);
 s+=tx(xRidge,yTop-13,'NOK',11,'middle','#374151',700);
-s+=tx(xRidge+9,yTop+NOK_ADD*k/2+3,'+12 cm',8,'start',dc,700);
 const lab=`TINGGI NOK ${fmt(nokH)} m`;
 if(hv>=120)s+=`<text transform="translate(${xRidge-7},${(yTop+yWallTop)/2}) rotate(-90)" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="${dc}">${lab}</text>`;
 else s+=tx(xRidge,yTop-27,lab,10,'middle',dc,700);
-if(hv>=44)s+=tx(xRidge+9,yWallTop-5,'ring balok',8,'start','#64748b',600);
+if(hv>=60){s+=tx(xRidge+9,yR0-3,'toplate +12 cm',8,'start',dc,700);s+=tx(xRidge+9,yWallTop+11,'ring balok',8,'start','#64748b',600);}
 // Label
-s+=tx((xRear+xFront)/2,yWallTop+24,'BANGUNAN UTAMA',10,'middle','#475569',650);
+s+=tx((xRear+xFront)/2,yWallTop+26,'BANGUNAN UTAMA',10,'middle','#475569',650);
 if(v.S*k>60)s+=tx((xFront+xVer)/2,yGround-13,'SELASAR',10,'middle','#475569',650);
 s+=tx(380,34,`TAMPAK SAMPING KIRI · KEMIRINGAN ${fmt(v.theta)}°`,11,'middle','#334155',700);
 // Garis dimensi horizontal
@@ -151,10 +156,10 @@ dline(xVer,xEnd,`TD ${fmt(v.TD)} m`);
 el('side').innerHTML=s;
 }
 
-const NOK_ADD=0.12; // tambahan otomatis tinggi nok (m)
+const TOPLATE=0.12; // tinggi toplate rangka baja ringan di atas ring balok (m)
 const numIds=['P','L','S','OL','OR','TD','TB'],allIds=[...numIds,'theta','dh'];
 const fmtDeg=n=>fmt(n)+'°';const readNum=id=>el(id).value.trim()===''?NaN:Number(el(id).value);const modeOf=()=>document.querySelector('input[name="mode"]:checked').value;
-const FORMULA={1:'Beda elevasi Δh = S × tan(θ)<br>Tinggi nok = (L ÷ 2) × tan(θ) + 0,12 m',2:'θ = arctan(Δh ÷ S)<br>Tinggi nok = (L ÷ 2) × (Δh ÷ S) + 0,12 m'};
+const FORMULA={1:'Beda elevasi Δh = S × tan(θ)<br>Tinggi nok = toplate 0,12 m + (L ÷ 2) × tan(θ)',2:'θ = arctan(Δh ÷ S)<br>Tinggi nok = toplate 0,12 m + (L ÷ 2) × (Δh ÷ S)'};
 function applyMode(){const m=modeOf();el('in1').hidden=m!=='1';el('in2').hidden=m!=='2';el('seg1').classList.toggle('on',m==='1');el('seg2').classList.toggle('on',m==='2');
  el('modeHint').textContent=m==='1'?'Beda elevasi Δh dihitung otomatis dari sudut dan lebar selasar (S).':'Δh diukur turun dari ring balok dinding utama sisi depan ke ring balok selasar. Sudut dihitung otomatis dari Δh dan S.';
  el('dropK').textContent=m==='1'?'BEDA ELEVASI RING BALOK':'SUDUT KEMIRINGAN';el('dropU').textContent=m==='1'?'Ring balok utama (depan) ke ring balok selasar':'Dihitung dari Δh dan lebar selasar';el('formula').innerHTML=FORMULA[m];}
@@ -167,18 +172,84 @@ el('plan').setAttribute('viewBox','0 0 620 322');el('plan').innerHTML=`<rect x="
 el('side').setAttribute('viewBox','0 0 760 300');el('side').innerHTML=`<rect x="12" y="12" width="736" height="276" fill="#fff" stroke="#e2e8f0"/>`+t(380,154,'Isi dimensi bangunan untuk menampilkan tampak samping');}
 function calculate(){const mode=modeOf();const v={};for(const id of allIds)v[id]=readNum(id);v.mode=mode;
 const allZero=allIds.every(id=>!(v[id]>0));
-if(allZero){el('ridge').textContent='0,00 m';el('drop').textContent=mode==='1'?'0,00 m':'0,00°';['slopeWidth','roofLength'].forEach(k=>el(k).textContent='0,00 m');el('area').textContent='0,00 m²';el('status').textContent='Semua input 0. Isi dimensi bangunan untuk memulai.';drawEmpty();return null}
+if(allZero){el('ridge').textContent='0,00 m';el('ridgeU').textContent='Dari ring balok utama: toplate 0,12 + gunungan';el('drop').textContent=mode==='1'?'0,00 m':'0,00°';['slopeWidth','roofLength'].forEach(k=>el(k).textContent='0,00 m');el('area').textContent='0,00 m²';el('status').textContent='Semua input 0. Isi dimensi bangunan untuk memulai.';drawEmpty();return null}
 const keys=['ridge','drop','slopeWidth','roofLength','area'];let msg='';
 const base=numIds.every(k=>Number.isFinite(v[k]))&&v.P>0&&v.L>0&&['S','OL','OR','TD','TB'].every(k=>v[k]>=0);
 if(!base)msg='Periksa input: P dan L harus positif; S, outrigger, dan tritisan tidak boleh negatif.';
 else if(mode==='1'){if(!(Number.isFinite(v.theta)&&v.theta>0&&v.theta<90))msg='Periksa input: sudut harus antara 0° dan 90°.';else v.dh=v.S*Math.tan(v.theta*Math.PI/180);}
 else{if(!(Number.isFinite(v.dh)&&v.dh>0))msg='Periksa input: beda elevasi harus lebih dari 0.';else if(!(v.S>0))msg='Mode beda elevasi membutuhkan lebar selasar (S) lebih dari 0.';else v.theta=Math.atan(v.dh/v.S)*180/Math.PI;}
 if(msg){keys.forEach(k=>el(k).textContent='—');el('status').textContent=msg;return null}
-const a=v.theta*Math.PI/180,c=Math.cos(a),t=Math.tan(a);const out={ridge:v.L/2*t+NOK_ADD,roofLength:v.P+v.OL+v.OR};const fr=(v.L/2+v.S+v.TD)/c,br=(v.L/2+v.TB)/c;out.slopeWidth=fr+br;out.area=out.roofLength*out.slopeWidth;
-for(const k of ['ridge','slopeWidth','roofLength'])el(k).textContent=fmt(out[k])+' m';
+const a=v.theta*Math.PI/180,c=Math.cos(a),t=Math.tan(a);const out={ridge:v.L/2*t+TOPLATE,roofLength:v.P+v.OL+v.OR};const fr=(v.L/2+v.S+v.TD)/c,br=(v.L/2+v.TB)/c;out.slopeWidth=fr+br;out.area=out.roofLength*out.slopeWidth;
+for(const k of ['ridge','slopeWidth','roofLength'])el(k).textContent=fmt(out[k])+' m';el('ridgeU').textContent=`Dari ring balok utama: toplate ${fmt(TOPLATE)} + gunungan ${fmt(out.ridge-TOPLATE)}`;
 el('drop').textContent=mode==='1'?fmt(v.dh)+' m':fmtDeg(v.theta);el('area').textContent=fmt(out.area)+' m²';el('status').textContent='Perhitungan dan visualisasi diperbarui otomatis.';draw({v,o:out});return {v,out};}
 allIds.forEach(id=>{el(id).addEventListener('input',calculate);el(id).addEventListener('focus',e=>{try{e.target.select()}catch(_){}})});document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener('change',switchMode));
 el('reset').addEventListener('click',()=>{const d={P:'0',L:'0',S:'0',OL:'0',OR:'0',TD:'0',TB:'0',theta:'0',dh:'0'};for(const k in d)el(k).value=d[k];document.querySelector('input[name="mode"][value="1"]').checked=true;applyMode();calculate()});
-el('copy').addEventListener('click',async()=>{const d=calculate();if(!d)return;const {v,out}=d;const s=`RIAN TRUSS CALCULATOR V4.9\nMode input: ${v.mode==='1'?'Acuan sudut':'Acuan beda elevasi'}\nPanjang P: ${v.P} m\nLebar utama L: ${v.L} m\nSelasar S: ${v.S} m\nOutrigger kanan/kiri: ${v.OR}/${v.OL} m\nTritisan depan/belakang: ${v.TD}/${v.TB} m\nSudut kemiringan: ${fmtDeg(v.theta)}\nBeda elevasi ring balok utama-selasar: ${fmt(v.dh)} m\nTinggi nok (sudah +12 cm): ${fmt(out.ridge)} m\nPanjang atap termasuk outrigger: ${fmt(out.roofLength)} m\nTotal lebar miring: ${fmt(out.slopeWidth)} m\nEstimasi luas roof area: ${fmt(out.area)} m²`;try{await navigator.clipboard.writeText(s);el('status').textContent='Hasil berhasil disalin.'}catch(e){el('status').textContent='Clipboard tidak tersedia pada browser ini.'}});
+el('copy').addEventListener('click',async()=>{const d=calculate();if(!d)return;const {v,out}=d;const s=`RIAN TRUSS CALCULATOR V5.0\nMode input: ${v.mode==='1'?'Acuan sudut':'Acuan beda elevasi'}\nPanjang P: ${v.P} m\nLebar utama L: ${v.L} m\nSelasar S: ${v.S} m\nOutrigger kanan/kiri: ${v.OR}/${v.OL} m\nTritisan depan/belakang: ${v.TD}/${v.TB} m\nSudut kemiringan: ${fmtDeg(v.theta)}\nBeda elevasi ring balok utama-selasar: ${fmt(v.dh)} m\nTinggi nok dari ring balok (toplate 12 cm + gunungan): ${fmt(out.ridge)} m\nPanjang atap termasuk outrigger: ${fmt(out.roofLength)} m\nTotal lebar miring: ${fmt(out.slopeWidth)} m\nEstimasi luas roof area: ${fmt(out.area)} m²`;try{await navigator.clipboard.writeText(s);el('status').textContent='Hasil berhasil disalin.'}catch(e){el('status').textContent='Clipboard tidak tersedia pada browser ini.'}});
+
+// ---------- Ekspor PDF (gambar halaman A4 dibuat di canvas, dikemas ke PDF tanpa library) ----------
+function svgImg(svg,w){return new Promise((res,rej)=>{const vb=svg.viewBox.baseVal,hh=Math.round(w*vb.height/vb.width),c=svg.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',hh);const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml;charset=utf-8'}));const im=new Image();im.onload=()=>{URL.revokeObjectURL(url);res({im,w,h:hh})};im.onerror=()=>rej(new Error('gambar gagal dibuat'));im.src=url})}
+async function renderReport(d){
+ const {v,out}=d,W=1240,H=1754,M=70,navy='#172d49',green='#176b48',gray='#64748b',ink='#172333',orange='#f28c28';
+ const pages=[];const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);pages.push(c);return x};
+ const F=(s,w=400)=>`${w} ${s}px Arial, Helvetica, sans-serif`;
+ const T=(x,s,px,py,font,color,al='left')=>{x.font=font;x.fillStyle=color;x.textAlign=al;x.fillText(s,px,py)};
+ const rr=(x,a,b,w,hh,r,fill,stroke)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+hh,r);x.arcTo(a+w,b+hh,a,b+hh,r);x.arcTo(a,b+hh,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke()}};
+ const wrap=(x,t,mw)=>{const ws=t.split(' '),ls=[];let cur='';for(const w of ws){const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>mw&&cur){ls.push(cur);cur=w}else cur=tt}if(cur)ls.push(cur);return ls};
+ const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const header=(x,big)=>{x.fillStyle=navy;x.fillRect(0,0,W,big?130:90);if(big){rr(x,M,33,64,64,14,orange);T(x,'RA',M+32,76,F(26,800),navy,'center');T(x,'RIAN TRUSS CALCULATOR',M+84,64,F(34,800),'#fff');T(x,'Geometri atap pelana + selasar + outrigger · V5.0',M+84,97,F(19),'#cbd5e1');T(x,'Dicetak '+tgl,W-M,64,F(18),'#cbd5e1','right')}else{T(x,'RIAN TRUSS CALCULATOR · lanjutan',M,56,F(26,800),'#fff');T(x,tgl,W-M,56,F(18),'#cbd5e1','right')}};
+ const footer=(x,n)=>{x.fillStyle='#e2e8f0';x.fillRect(M,H-90,W-2*M,2);T(x,'Estimasi geometri awal, bukan desain struktur. Verifikasi oleh engineer dan gambar kerja.',M,H-56,F(16),gray);T(x,`Halaman ${n} / 2`,W-M,H-56,F(16),gray,'right')};
+ const [pI,sI]=await Promise.all([svgImg(el('plan'),W-2*M),svgImg(el('side'),W-2*M)]);
+ // ----- Halaman 1 -----
+ let x=mk();header(x,true);
+ T(x,'INPUT',M,185,F(22,800),navy);x.fillStyle=orange;x.fillRect(M,196,70,4);
+ const L1=[['Mode input',v.mode==='1'?'Acuan sudut':'Acuan beda elevasi'],['Sudut kemiringan (θ)',fmt(v.theta)+'°'],['Beda elevasi ring balok (Δh)',fmt(v.dh)+' m'],['Panjang bangunan utama (P)',fmt(v.P)+' m'],['Lebar bangunan utama (L)',fmt(v.L)+' m'],['Lebar selasar (S)',fmt(v.S)+' m']];
+ const L2=[['Outrigger kanan (OR)',fmt(v.OR)+' m'],['Outrigger kiri (OL)',fmt(v.OL)+' m'],['Tritisan depan (TD)',fmt(v.TD)+' m'],['Tritisan belakang (TB)',fmt(v.TB)+' m'],['Toplate rangka atap',fmt(TOPLATE)+' m'],['Total P + OL + OR',fmt(v.P+v.OL+v.OR)+' m']];
+ const cw=(W-2*M-40)/2;
+ [L1,L2].forEach((col,ci)=>{const cx=M+ci*(cw+40);col.forEach((r,i)=>{const y=240+i*42;T(x,r[0],cx,y,F(19),gray);T(x,r[1],cx+cw,y,F(19,700),ink,'right');x.fillStyle='#e2e8f0';x.fillRect(cx,y+13,cw,1)})});
+ T(x,'HASIL PERHITUNGAN',M,540,F(22,800),navy);x.fillStyle=orange;x.fillRect(M,551,70,4);
+ const bw=(W-2*M-24)/2,bh=118;
+ const box=(bx,by,bwid,k,val,sub)=>{rr(x,bx,by,bwid,bh,14,'#f4f6f9');T(x,k,bx+24,by+36,F(16,700),gray);T(x,val,bx+24,by+82,F(40,800),green);T(x,sub,bx+24,by+106,F(15),gray)};
+ box(M,575,bw,'TINGGI NOK',fmt(out.ridge)+' m',`Dari ring balok utama: toplate ${fmt(TOPLATE)} + gunungan ${fmt(out.ridge-TOPLATE)}`);
+ if(v.mode==='1')box(M+bw+24,575,bw,'BEDA ELEVASI RING BALOK',fmt(v.dh)+' m','Ring balok utama (depan) ke ring balok selasar');
+ else box(M+bw+24,575,bw,'SUDUT KEMIRINGAN',fmt(v.theta)+'°','Dihitung dari Δh dan lebar selasar');
+ box(M,717,bw,'TOTAL LEBAR MIRING',fmt(out.slopeWidth)+' m','Bidang depan + belakang');
+ box(M+bw+24,717,bw,'PANJANG ATAP TERMASUK OUTRIGGER',fmt(out.roofLength)+' m','P + OL + OR');
+ box(M,859,W-2*M,'ESTIMASI LUAS ROOF AREA',fmt(out.area)+' m²','Total dua bidang atap termasuk selasar, tritisan, dan outrigger');
+ T(x,'A. TAMPAK ATAS / DENAH ATAP',M,1030,F(22,800),navy);x.fillStyle=orange;x.fillRect(M,1041,70,4);
+ x.drawImage(pI.im,M,1060,pI.w,pI.h);
+ footer(x,1);
+ // ----- Halaman 2 -----
+ x=mk();header(x,false);
+ T(x,'B. TAMPAK SAMPING KIRI',M,150,F(22,800),navy);x.fillStyle=orange;x.fillRect(M,161,70,4);
+ x.drawImage(sI.im,M,180,sI.w,sI.h);
+ let y=180+sI.h+60;
+ T(x,'KETERANGAN',M,y,F(22,800),navy);x.fillStyle=orange;x.fillRect(M,y+11,70,4);y+=60;
+ const notes=['θ (garis ungu): sudut kemiringan atap terhadap garis horizontal.','Δh (garis hijau): beda elevasi dari ring balok utama sisi depan ke ring balok selasar.',`Tinggi nok (garis oranye): diukur dari ring balok utama sampai puncak nok = toplate ${fmt(TOPLATE)} m + gunungan. Toplate rangka baja ringan membuat seluruh bidang atap naik ${fmt(TOPLATE)} m dari ring balok; tidak mengubah sudut, Δh, dan luas atap.`,'Semua ukuran berupa ukuran horizontal / proyeksi denah, satuan meter.','Denah (A) bersifat skematis: skala panjang dan lebar tidak sama. Tampak samping (B) berskala sama horizontal dan vertikal; tinggi dinding hanya ilustrasi.','Hasil merupakan estimasi geometri awal, bukan desain struktur. Belum memperhitungkan detail sambungan, waste, talang, variasi bentuk, maupun verifikasi engineer. Pastikan dimensi dan posisi tumpuan sesuai gambar kerja.'];
+ x.font=F(18);for(const n of notes){const ls=wrap(x,n,W-2*M-30);T(x,'•',M+6,y,F(18),orange);ls.forEach((l,i)=>{T(x,l,M+30,y,F(18),ink);y+=28});y+=12}
+ footer(x,2);
+ return pages;}
+function buildPdf(js){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length};
+ const obj=(id,fn)=>{offs[id]=len;push(`${id} 0 obj\n`);fn();push('\nendobj\n')};const n=js.length,total=3+3*n;
+ push('%PDF-1.4\n');obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${js.map((_,i)=>`${3+3*i} 0 R`).join(' ')}] >>`));
+ js.forEach((j,i)=>{const pg=3+3*i,ct=4+3*i,im=5+3*i,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+  obj(pg,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+  obj(ct,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(im,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.data.length} >>\nstream\n`);push(j.data);push('\nendstream')})});
+ const xo=len;push(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let i=1;i<total;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ const o=new Uint8Array(len);let p=0;for(const u of parts){o.set(u,p);p+=u.length}return o}
+async function exportPdf(){const d=calculate();if(!d){el('status').textContent='Isi dimensi bangunan terlebih dahulu sebelum ekspor PDF.';return}
+ const btn=el('pdf');btn.disabled=true;el('status').textContent='Membuat PDF…';
+ try{const cs=await renderReport(d),js=[];
+  for(const c of cs){const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));js.push({data:new Uint8Array(await blob.arrayBuffer()),w:c.width,h:c.height})}
+  const bytes=buildPdf(js),pad=n=>String(n).padStart(2,'0'),t=new Date(),name=`Rian-Truss-${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}-${pad(t.getHours())}${pad(t.getMinutes())}.pdf`;
+  const blob=new Blob([bytes],{type:'application/pdf'});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:'application/pdf'})]})){await navigator.share({files:[new File([blob],name,{type:'application/pdf'})],title:name})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000)}
+  el('status').textContent='PDF dibuat: '+name}
+ catch(e){el('status').textContent='Gagal membuat PDF: '+((e&&e.message)||e)}
+ finally{btn.disabled=false}}
+el('pdf').addEventListener('click',exportPdf);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}applyMode();calculate();
 </script></body></html>
